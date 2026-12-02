@@ -5,7 +5,6 @@
 module Codec.Audio.FLAC.Metadata.PictureSpec (spec) where
 
 import Codec.Audio.FLAC.Metadata
-import Codec.Audio.FLAC.Metadata.Picture
 import Codec.Picture
 import Control.Monad
 import Data.ByteString.Lazy qualified as BL
@@ -14,6 +13,8 @@ import System.Directory
 import System.IO
 import System.IO.Temp (withSystemTempFile)
 import Test.Hspec
+
+import Codec.Audio.FLAC.Metadata.Picture
 
 spec :: Spec
 spec = around withSandbox $ do
