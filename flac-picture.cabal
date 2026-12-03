@@ -38,8 +38,7 @@ flag dev
   default: False
   manual: True
 
-library
-  exposed-modules: Codec.Audio.FLAC.Metadata.Picture
+common shared
   default-language: GHC2021
   build-depends:
     base >=4.15 && <5,
@@ -47,9 +46,10 @@ library
     flac >=0.1 && <0.3,
     JuicyPixels >=3.2.6.5 && <4,
 
+  ghc-options: -Wall
+
   if flag(dev)
     ghc-options:
-      -Wall
       -Werror
       -Wredundant-constraints
       -Wpartial-fields
@@ -57,37 +57,21 @@ library
       -haddock
       -Winvalid-haddock
   else
-    ghc-options:
-      -O2
-      -Wall
+    ghc-options: -O2
+
+library
+  import: shared
+  exposed-modules: Codec.Audio.FLAC.Metadata.Picture
 
 test-suite tests
+  import: shared
   type: exitcode-stdio-1.0
   main-is: Spec.hs
   build-tool-depends: hspec-discover:hspec-discover >=2 && <3
   hs-source-dirs: tests
   other-modules: Codec.Audio.FLAC.Metadata.PictureSpec
-  default-language: GHC2021
   build-depends:
-    base >=4.15 && <5,
-    bytestring >=0.2 && <0.13,
     directory >=1.2.2 && <1.4,
-    flac >=0.1 && <0.3,
     flac-picture,
     hspec >=2 && <3,
-    JuicyPixels >=3.2.6.5 && <4,
     temporary >=1.1 && <1.4,
-
-  if flag(dev)
-    ghc-options:
-      -Wall
-      -Werror
-      -Wredundant-constraints
-      -Wpartial-fields
-      -Wunused-packages
-      -haddock
-      -Winvalid-haddock
-  else
-    ghc-options:
-      -O2
-      -Wall
